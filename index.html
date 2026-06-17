@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신경계물리치료학 효과적인 공부법 | 뇌과학 기반 학습 최적화</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a202c;
+            --primary-blue: #2b6cb0;
+            --accent-purple: #805ad5;
+            --accent-teal: #319795;
+            --accent-orange: #ed8936;
+            --bg-light: #f7fafc;
+            --bg-card: #ffffff;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568; 
+            --text-light: #a0aec0;
+            --border-light: #e2e8f0;
+            --nrem-color: #38b2ac;
+            --rem-color: #9f7aea;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-accent: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --shadow-soft: 0 10px 25px rgba(0,0,0,0.05);
+            --shadow-hover: 0 15px 30px rgba(0,0,0,0.08); /* 그림자 강도 약간 완화 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            line-height: 1.65; /* 줄간격 미세 조정 */
+            color: var(--text-primary);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth; 
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 100px 20px; /* 높이 약간 조정 */
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh; /* Hero 높이 지정 */
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.2rem);
+            font-weight: 900;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero-author {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            margin-bottom: 50px;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* 통계 3개로 압축 및 정돈 */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            background: rgba(255,255,255,0.1);
+            padding: 25px 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            display: block;
+            color: #fff;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .stat-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* ===== NAVIGATION (Swipeable on Mobile) ===== */
+        .nav-sticky {
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 100;
+            padding: 12px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .nav-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 20px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch; /* 스와이프 부드럽게 */
+        }
+        
+        .nav-content::-webkit-scrollbar {
+            display: none; /* 모바일 스크롤바 숨김 */
+        }
+
+        .nav-item {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 18px;
+            border-radius: 20px;
+            transition: all 0.2s ease;
+            white-space: nowrap; /* 줄바꿈 방지 */
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: var(--primary-blue);
+            background: rgba(43, 108, 176, 0.05);
+        }
+
+        .nav-item.active {
+            color: var(--primary-blue);
+            background: transparent;
+        }
+        
+        /* Active 인디케이터 (밑줄 스타일로 변경) */
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 2px;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--primary-blue);
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section { margin-bottom: 100px; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        
+        .section-badge {
+            display: inline-block;
+            background: var(--accent-teal);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.6rem);
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            word-break: keep-all;
+        }
+
+        /* 공통 카드 여백 및 인터랙션 통일 */
+        .sleep-card, .strategy-card, .action-item, .warning-card, .conclusion-card {
+            border-radius: 18px;
+            box-shadow: var(--shadow-soft);
+            background: var(--bg-card);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .sleep-card:hover, .strategy-card:hover, .action-item:hover {
+            transform: translateY(-3px); /* 튀어오름 최소화 */
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ===== CONCLUSION SECTION ===== */
+        .conclusion-card {
+            padding: 40px;
+            text-align: center;
+            border-top: 5px solid var(--primary-blue);
+        }
+        .conclusion-icon { font-size: 3.5rem; margin-bottom: 20px; display: block; }
+        .conclusion-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        /* ===== SLEEP COMPARISON ===== */
+        .sleep-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .sleep-card {
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .sleep-card.nrem { border-top: 5px solid var(--nrem-color); }
+        .sleep-card.rem { border-top: 5px solid var(--rem-color); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-icon {
+            width: 55px; height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .sleep-card.nrem .card-icon { background: rgba(56, 178, 172, 0.12); color: var(--nrem-color); }
+        .sleep-card.rem .card-icon { background: rgba(159, 122, 234, 0.12); color: var(--rem-color); }
+
+        .sleep-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 2px; color: var(--primary-dark); }
+        .sleep-subtitle { font-size: 0.9rem; color: var(--text-secondary); font-weight: 600; }
+
+        .feature-item {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .feature-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .feature-value { font-size: 1.05rem; font-weight: 600; color: var(--text-primary); word-break: keep-all; }
+
+        /* ===== SLEEP CYCLE CHART ===== */
+        .cycle-chart {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: var(--shadow-soft);
+        }
+        .cycle-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--primary-dark);
+        }
+        .cycle-visual { display: flex; flex-direction: column; gap: 12px; }
+        .cycle-row { display: flex; align-items: center; gap: 15px; }
+        .cycle-label {
+            width: 80px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .cycle-bars {
+            flex: 1;
+            display: flex;
+            height: 32px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--bg-light);
+        }
+        .cycle-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 10px;
+        }
+        .nrem-bar { background: var(--nrem-color); }
+        .rem-bar { background: var(--rem-color); }
+
+        /* ===== STRATEGY GRID ===== */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .strategy-card {
+            padding: 30px;
+            border-left: 5px solid var(--primary-blue);
+        }
+        .strategy-number {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .strategy-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+        .strategy-hormone {
+            display: inline-block;
+            background: rgba(237, 137, 54, 0.12);
+            color: #dd6b20;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        .strategy-desc { 
+            color: var(--text-secondary); 
+            line-height: 1.65; 
+            word-break: keep-all; 
+            max-width: 640px; /* 가독성 최대폭 지정 */
+        }
+
+        /* ===== ACTION PLAN ===== */
+        .action-timeline {
+            position: relative;
+            padding-left: 50px; /* 선과 카드의 간격 최적화 */
+        }
+        .action-timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary-blue), var(--accent-teal));
+            border-radius: 2px;
+        }
+        .action-item {
+            padding: 30px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .action-item::before {
+            content: '';
+            position: absolute;
+            left: -38px; top: 32px; /* 도트 위치 미세조정 */
+            width: 16px; height: 16px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px rgba(43,108,176,0.2);
+            z-index: 2;
+        }
+        .action-step {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--accent-teal);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .action-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+        .action-desc {
+            color: var(--text-secondary); 
+            line-height: 1.65; 
+            max-width: 640px;
+        }
+        .action-desc p {
+            margin-bottom: 12px; /* 문단 분리를 위한 여백 */
+        }
+        .action-desc p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ===== WARNING BOXES ===== */
+        .warning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .warning-card {
+            padding: 30px;
+            border-left: 5px solid #e53e3e;
+            background: #fffafa; /* 경고 느낌의 미세한 붉은 톤 */
+        }
+        .warning-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+        .warning-title { font-size: 1.15rem; font-weight: 800; color: #c53030; margin-bottom: 10px; }
+        .warning-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* ===== REFERENCE LIST ===== */
+        .ref-list {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: var(--shadow-soft);
+            list-style: none;
+        }
+        .ref-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .ref-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .ref-tag {
+            display: inline-block;
+            background: rgba(49, 151, 149, 0.1);
+            color: var(--accent-teal);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(49, 151, 149, 0.2);
+        }
+        .ref-citation {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        .ref-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ===== INSIGHT BOX ===== */
+        .insight-box {
+            background: linear-gradient(135deg, rgba(237, 137, 54, 0.05), rgba(128, 90, 213, 0.05));
+            border: 1px solid rgba(237, 137, 54, 0.3); /* 테두리 농도 완화 */
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        .insight-title { font-size: 1.3rem; font-weight: 800; color: #dd6b20; margin-bottom: 15px; }
+        .insight-formula {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            word-break: keep-all;
+        }
+
+        /* ===== SCROLL TO TOP BUTTON ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            border: none;
+        }
+        .scroll-top.visible { opacity: 1; visibility: visible; }
+        .scroll-top:hover { transform: translateY(-3px); background: #2c5282; }
+
+        /* ===== RESPONSIVE (Galaxy Tab / Mobile) ===== */
+        @media (max-width: 768px) {
+            body {
+                font-size: 15px; /* 모바일 본문 크기 약간 증가 */
+            }
+            .hero { padding: 60px 20px 50px; min-height: auto; }
+            .hero-stats { gap: 20px; padding: 20px; margin-top: 30px; flex-direction: column;}
+            
+            .nav-content { justify-content: flex-start; padding: 0 16px 4px; }
+            
+            .section { margin-bottom: 70px; }
+            .section-header { margin-bottom: 40px; }
+            .section-title { font-size: 1.8rem; }
+            
+            .card-grid-2, .sleep-comparison { grid-template-columns: 1fr; }
+            
+            /* 수면 차트 레이아웃 모바일 최적화 */
+            .cycle-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+            .cycle-label { text-align: left; width: 100%; margin-bottom: 2px; }
+            .cycle-bars { width: 100%; height: 28px; }
+            
+            .action-timeline { padding-left: 28px; }
+            .action-timeline::before { left: 12px; }
+            .action-item::before { left: -22px; width: 14px; height: 14px; top: 32px; border-width: 3px; }
+            
+            /* 카드 여백 일괄 축소 */
+            .insight-box, .conclusion-card, .sleep-card, .strategy-card, .action-item, .warning-card, .ref-list { padding: 24px; }
+            
+            .scroll-top { bottom: 20px; right: 20px; width: 44px; height: 44px; font-size: 1.1rem; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        /* 핵심 섹션에만 적용하기 위해 fade-in 범위를 조절 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px); /* 등장 높이 완화 */
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        
+        /* 모바일 터치 피드백 (Hover 대신 Active) */
+        @media (hover: none) {
+            .sleep-card:active, .strategy-card:active, .action-item:active {
+                transform: scale(0.98);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+        <div class="hero-content">
+            <div class="hero-badge">🧠 인지신경과학 × 수면생리학 × 신경계물리치료학</div>
+            <h1>신경계물리치료학<br>효과적인 공부법</h1>
+            <div class="hero-author">안산대학교 물리치료학과 심경섭 교수</div>
+            <p class="hero-subtitle">
+                뇌과학이 증명한 학습 최적화 전략으로<br>
+                신경계물리치료학 전공을 효율적으로 마스터하는 하루 루틴
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">7.5h</span>
+                    <span class="stat-label">최적 수면시간</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50분</span>
+                    <span class="stat-label">집중 사이클</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2축</span>
+                    <span class="stat-label">입력 × 저장</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="nav-sticky">
+        <div class="nav-content">
+            <a href="#conclusion" class="nav-item">🎯 학습의 두 축</a>
+            <a href="#sleep" class="nav-item">💤 수면 단계별 기억</a>
+            <a href="#strategy" class="nav-item">⚡ 주간 학습 전략</a>
+            <a href="#action" class="nav-item">📋 실전 행동 지침</a>
+            <a href="#cautions" class="nav-item">⚠️ 주의 시나리오</a>
+            <a href="#references" class="nav-item" style="padding-right: 25px;">📚 학술적 근거</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Section 1: Conclusion -->
+        <section id="conclusion" class="section fade-in">
+            <div class="section-header">
+                <div class="section-badge">Section 01</div>
+                <h2 class="section-title">학습의 두 축:<br>입력과 저장의 최적화</h2>
+                <p class="section-desc">
+                    학습 효율은 책상에 앉아있는 시간이 아니라, 뇌가 정보를 받아들이는 
+                    각성 및 대사 상태(입력)와 밤새 정보를 고착화하는 수면의 질(저장)에 의해 결정됩니다.
+                </p>
+            </div>
+
+            <div class="conclusion-card">
+                <span class="conclusion-icon">🧠</span>
+                <h3 class="conclusion-title">핵심 원리</h3>
+                <p>낮에는 <strong>BDNF·그렐린·노르에피네프린</strong>을 활용해 해마와 전전두엽의 
+                가소성을 극대화하고, 밤에는 <strong>비렘·렘 수면 주기</strong>를 온전히 채워 
+                서술적 기억과 절차적 기억을 각각 공고화합니다.</p>
+            </div>
+
+            <div class="insight-box">
+                <h3 class="insight-title">🧮 최적 수면 공식</h3>
+                <div class="insight-formula">
+                    총 수면시간 = 5주기 × 90분 = 7.5시간
+                </div>
+                <p>이 공식은 해부학 암기(비렘수면)와 물리치료 실습 술기(렘수면) 모두를 확보하는 과학적 기준입니다.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Sleep Stages -->
+        <section id="sleep" class="section fade-in">
+            <div class="section-header">
+                <div class="section-badge">Section 02</div>
+                <h2 class="section-title">수면 단계별<br>기억 공고화 메커니즘</h2>
+                <p class="section-desc">
+                    물리치료 전공생에게 비렘수면과 렘수면은 둘 다 필수입니다. 
+                    어느 하나라도 부족하면 '반쪽짜리 치료사'가 될 위험이 있습니다.
+                </p>
+            </div>
+
+            <div class="sleep-comparison">
+                <!-- NREM Card -->
+                <div class="sleep-card nrem">
+                    <div class="card-header">
+                        <div class="card-icon">🌿</div>
+                        <div>
+                            <div class="sleep-title">비렘수면</div>
+                            <div class="sleep-subtitle">Non-REM · 서파 수면 (3단계)</div>
+                        </div>
+                    </div>
+                    <div class="sleep-features">
+                        <div class="feature-item">
+                            <div class="feature-label">기억 유형</div>
+                            <div class="feature-value">서술적 / 명시적 기억</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-label">신경과학적 기전</div>
+                            <div class="feature-value">해마 → 대뇌피질 이동 저장</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-label">물리치료 적용</div>
+                            <div class="feature-value">신경로(Tract), 뇌신경, 신경생리학 암기</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-label">수면 분포</div>
+                            <div class="feature-value">전반부(1~3주기) 집중</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REM Card -->
+                <div class="sleep-card rem">
+                    <div class="card-header">
+                        <div class="card-icon">🔮</div>
+                        <div>
+                            <div class="sleep-title">렘수면</div>
+                            <div class="sleep-subtitle">REM Sleep · 역설적 수면</div>
+                        </div>
+                    </div>
+                    <div class="sleep-features">
+                        <div class="feature-item">
+                            <div class="feature-label">기억 유형</div>
+                            <div class="feature-value">절차적 / 암묵적 기억</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-label">신경과학적 기전</div>
+                            <div class="feature-value">기저핵 & 운동피질 네트워크 강화</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-label">물리치료 적용</div>
+                            <div class="feature-value">신경발달치료(NDT), 보행 훈련, 임상 추론력</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-label">수면 분포</div>
+                            <div class="feature-value">후반부(4~5주기) 집중 발현</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sleep Cycle Chart -->
+            <div class="cycle-chart">
+                <h3 class="cycle-title">📊 7.5시간 수면 주기 분포 (23:30 취침 → 07:00 기상)</h3>
+                <div class="cycle-visual">
+                    <div class="cycle-row">
+                        <div class="cycle-label">주기 1</div>
+                        <div class="cycle-bars">
+                            <div class="cycle-bar nrem-bar" style="flex: 7;">서파수면 (암기 집중)</div>
+                            <div class="cycle-bar rem-bar" style="flex: 1;">REM</div>
+                            <div style="flex: 2; background: #f7fafc;"></div>
+                        </div>
+                    </div>
+                    <div class="cycle-row">
+                        <div class="cycle-label">주기 2</div>
+                        <div class="cycle-bars">
+                            <div style="flex: 1; background: #f7fafc;"></div>
+                            <div class="cycle-bar nrem-bar" style="flex: 6;">서파수면</div>
+                            <div class="cycle-bar rem-bar" style="flex: 2;">REM</div>
+                            <div style="flex: 1; background: #f7fafc;"></div>
+                        </div>
+                    </div>
+                    <div class="cycle-row">
+                        <div class="cycle-label">주기 3</div>
+                        <div class="cycle-bars">
+                            <div style="flex: 2; background: #f7fafc;"></div>
+                            <div class="cycle-bar nrem-bar" style="flex: 4;">서파수면</div>
+                            <div class="cycle-bar rem-bar" style="flex: 3;">REM</div>
+                            <div style="flex: 1; background: #f7fafc;"></div>
+                        </div>
+                    </div>
+                    <div class="cycle-row">
+                        <div class="cycle-label">주기 4</div>
+                        <div class="cycle-bars">
+                            <div style="flex: 3; background: #f7fafc;"></div>
+                            <div class="cycle-bar nrem-bar" style="flex: 2;">N</div>
+                            <div class="cycle-bar rem-bar" style="flex: 4;">REM ★ (술기 체화)</div>
+                            <div style="flex: 1; background: #f7fafc;"></div>
+                        </div>
+                    </div>
+                    <div class="cycle-row">
+                        <div class="cycle-label">주기 5</div>
+                        <div class="cycle-bars">
+                            <div style="flex: 4; background: #f7fafc;"></div>
+                            <div class="cycle-bar rem-bar" style="flex: 5;">REM ★★ (임상 추론 완성)</div>
+                            <div style="flex: 1; background: #f7fafc;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(248, 113, 113, 0.03)); border-color: rgba(229, 62, 62, 0.3);">
+                <h3 class="insight-title" style="color: #c53030;">⚠️ 6시간 이하 수면의 위험성</h3>
+                <p style="color: #2d3748; word-break: keep-all;">새벽 3시 이후 렘수면 비율이 급증하므로, 수면을 6시간 이하로 줄이면 <strong>렘수면이 집중적으로 손실</strong>됩니다. 
+                필기시험은 통과해도 <strong>다음 날 실습에서 손이 굳고 환자 평가에서 판단력이 흐려지게 됩니다.</strong></p>
+            </div>
+        </section>
+
+        <!-- Section 3: Daytime Strategies -->
+        <section id="strategy" class="section fade-in">
+            <div class="section-header">
+                <div class="section-badge">Section 03</div>
+                <h2 class="section-title">뇌과학 기반<br>주간 학습 전략</h2>
+                <p class="section-desc">
+                    수업을 듣거나 자습할 때, 뇌가 정보를 스펀지처럼 빨아들이게 만드는 
+                    5가지 각성 및 대사 해킹 전략입니다.
+                </p>
+            </div>
+
+            <div class="strategy-grid">
+                <div class="strategy-card">
+                    <span class="strategy-number">1</span>
+                    <h4 class="strategy-title">🏃‍♂️ 지각생의 역설 (BDNF 폭발)</h4>
+                    <div class="strategy-hormone">🧬 BDNF · 해마 혈류량 증가</div>
+                    <p class="strategy-desc">
+                        수업 시작 직전 3분간 계단 오르기나 스쿼트로 심박수를 최대치의 60%까지 올립니다. 
+                        해마에서 분비되는 <strong>뇌유래신경영양인자(BDNF)</strong>가 시냅스를 활성화하여 직후 강의 흡수력을 폭발적으로 높입니다.
+                    </p>
+                    <div style="margin-top: 15px; padding: 15px; background: rgba(43,108,176,0.05); border-radius: 10px; border: 1px dashed rgba(43,108,176,0.3);">
+                        <strong style="color: var(--primary-blue); font-size: 0.9rem; display: block; margin-bottom: 5px;">🤫 [차선책] 내향형(I) 학생을 위한 '은밀한 수축'</strong>
+                        <span style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; display: block;">강의실이나 도서관에서 타인의 시선이 부담스럽다면 앉은 자리에서 <strong>항문(골반저근)을 꽉 조인 상태로 6~10초간 전신 근육을 최대치로 수축(등척성 수축)</strong>했다가 푸는 것을 5~10회 반복하세요. 아드레날린이 즉시 분비되며 스쿼트와 맞먹는 뇌 각성 효과를 냅니다.</span>
+                    </div>
+                </div>
+
+                <div class="strategy-card">
+                    <span class="strategy-number">2</span>
+                    <h4 class="strategy-title">🍽️ 공복의 골든타임</h4>
+                    <div class="strategy-hormone">🍽️ 그렐린 · 신경가소성 자극</div>
+                    <p class="strategy-desc">
+                        식후 3~4시간, 포만감 지수 3~4/10 상태에서 위에서 분비되는 
+                        <strong>그렐린(Ghrelin)</strong>이 해마를 자극해 가소성을 극대화합니다. 
+                        이 구간을 전공 암기에 배치하면 효율이 가장 좋습니다.
+                    </p>
+                    <div style="margin-top: 15px; padding: 15px; background: rgba(237, 137, 54, 0.05); border-radius: 10px; border: 1px dashed rgba(237, 137, 54, 0.4);">
+                        <strong style="color: var(--accent-orange); font-size: 0.9rem; display: block; margin-bottom: 5px;">🔥 [D-Day 꿀팁] 시험 당일 아침 식사 역산법</strong>
+                        <span style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; display: block;">
+                            1교시(9:30) 시험이라면 <strong>6:30에 식사를 마쳐야</strong> 시험 시간에 최상의 뇌 컨디션이 맞춰집니다. 만약 늦게 일어났다면 소량의 단백질(계란 등)만 섭취해 인슐린 스파이크를 막으세요.
+                        </span>
+                    </div>
+                </div>
+
+                <div class="strategy-card">
+                    <span class="strategy-number">3</span>
+                    <h4 class="strategy-title">⏱️ 타임어택 메타</h4>
+                    <div class="strategy-hormone">🎯 도파민 · 노르에피네프린</div>
+                    <p class="strategy-desc">
+                        "1시간 뒤 신경계 질환 환자의 중재 기전을 동기에게 설명한다"는 
+                        가상의 시한 목표가 <strong>보상회로(도파민)</strong>와 <strong>각성계(청반)</strong>를 동시에 자극해 주의력을 최고조로 끌어올립니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Action Plan -->
+        <section id="action" class="section fade-in">
+            <div class="section-header">
+                <div class="section-badge">Section 04</div>
+                <h2 class="section-title">실전 행동 지침<br>완벽한 하루 프로토콜</h2>
+                <p class="section-desc">
+                    학생들이 자습실이나 도서관에서 바로 적용할 수 있는 
+                    학습-수면 실천 가이드라인입니다.
+                </p>
+            </div>
+
+            <div class="action-timeline">
+                <div class="action-item">
+                    <div class="action-step">Step 00 · 기상 직후</div>
+                    <h4 class="action-title">🔦 멜라토닌 강제 차단 (빛 해킹)</h4>
+                    <div class="action-desc">
+                        <p>아침형 인간이 아니라면 일어나는 것 자체가 고통입니다. 창문을 열어 햇빛을 보는 것이 베스트지만, 환경이 여의치 않다면 <strong>일어나자마자 스마트폰 후레쉬를 켜고 '눈을 감은 채로' 얼굴을 향해 1~2분간 빛을 비추세요.</strong></p>
+                        <p>눈꺼풀을 뚫고 들어온 빛이 뇌의 생체시계를 때려 수면 호르몬(멜라토닌)을 즉각 증발시킵니다.</p>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-step">Step 01 · 수업/자습 직전</div>
+                    <h4 class="action-title">🏃 뇌에 비료 주기 — BDNF 프라이밍</h4>
+                    <div class="action-desc">
+                        <p>자리에 앉기 전 <strong>3분간 계단 오르기나 스쿼트</strong>로 심박수를 높입니다(최대 심박수의 60% 수준).</p>
+                        <p>타인의 시선이 신경 쓰인다면 <strong>자리에 앉은 채로 항문을 꽉 조이고 전신 근육을 6~10초간 최대 수축(숨 내뱉으며)했다가 푸는 동작을 5~10회 반복</strong>합니다. 이마에 땀이 살짝 맺히고 심장이 뛸 때 바로 전공 책을 펼칩니다.</p>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-step">Step 02 · 환경 세팅</div>
+                    <h4 class="action-title">🥤 혈당 방어 & 공복 확인</h4>
+                    <div class="action-desc">
+                        <p>배부른 상태라면 공부를 시작하지 말고 <strong>10분 산책을 먼저</strong> 합니다.</p>
+                        <p>음료가 필요하다면 반드시 <strong>제로 칼로리/제로 슈거</strong> 카페인 음료를 준비합니다.</p>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-step">Step 03 · 50분 집중 사이클</div>
+                    <h4 class="action-title">⏱️ 타임어택 & 감각 동기화</h4>
+                    <div class="action-desc">
+                        <p>스마트폰 타이머를 <strong>50분</strong>에 맞춥니다.</p>
+                        <p>강의를 듣거나 책을 읽을 때 이면지에 낙서를 하거나, <strong>가벼운 케겔 운동(항문 조이기)을 반복하며</strong> 뇌가 딴생각(DMN)에 빠지는 것을 막습니다.</p>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-step">Step 04 · 50분 후 인출 연습</div>
+                    <h4 class="action-title">📝 백지 인출 — 시냅스 재조직화</h4>
+                    <div class="action-desc">
+                        <p>50분 공부가 끝나면 <strong>모든 자료를 덮고</strong>, 빈 종이에 방금 외운 신경계물리치료 중재 기전 3가지를 기억나는 대로 전부 적어봅니다(Active Recall).</p>
+                        <p>이후 <strong>10분간은 스마트폰을 보지 않고 뇌를 완벽히 쉬게 합니다</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-step">Step 05 · 취침 루틴</div>
+                    <h4 class="action-title">💤 7.5시간(5주기) 수면 확보</h4>
+                    <div class="action-desc">
+                        <p><strong>저녁 6시 이후로는 카페인을 절대 섭취하지 않습니다.</strong></p>
+                        <p>밤 11시 30분 취침하고 오전 7시 기상하는 7.5시간 수면을 지켜, 낮에 습득한 지식(비렘수면)과 실습 기술(렘수면)을 뇌에 영구 저장합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Cautions -->
+        <section id="cautions" class="section fade-in">
+            <div class="section-header">
+                <div class="section-badge">Section 05</div>
+                <h2 class="section-title">제한 사항 &<br>주의 시나리오</h2>
+                <p class="section-desc">
+                    뇌과학적으로 "하면 안 되는 것들"입니다. 
+                    아래 세 가지를 피하는 것만으로도 학업 성취도가 크게 달라집니다.
+                </p>
+            </div>
+
+            <div class="warning-grid">
+                <div class="warning-card">
+                    <span class="warning-icon">🚫</span>
+                    <h4 class="warning-title">극단적 단식 금지</h4>
+                    <p class="warning-desc">
+                        공복이 좋다고 하루 종일 굶는 <strong>단식</strong>은 뇌의 유일한 식량인 포도당을 고갈시킵니다. 
+                        결과적으로 <strong>전전두엽 기능</strong>(논리, 판단력)이 마비되므로 식사를 거르지 말고 과식만 피하세요.
+                    </p>
+                </div>
+
+                <div class="warning-card">
+                    <span class="warning-icon">📅</span>
+                    <h4 class="warning-title">주말 늦잠 (사회적 시차)</h4>
+                    <p class="warning-desc">
+                        밀린 잠을 자겠다며 주말 기상 시간을 평소보다 <strong>1.5시간 이상</strong> 늦추면 생체 시계가 파괴됩니다. 
+                        월요일 수업 내내 <strong>만성 시차 피로</strong>에 시달리게 됩니다.
+                    </p>
+                </div>
+
+                <div class="warning-card">
+                    <span class="warning-icon">💭</span>
+                    <h4 class="warning-title">"적응했다"는 주관적 착각</h4>
+                    <p class="warning-desc">
+                        수면을 <strong>6시간 이하</strong>로 줄인 뒤 본인은 "괜찮다"고 느끼는 것은 뇌과학적으로 <strong>착각</strong>입니다. 
+                        객관적인 <strong>임상 술기 정확도와 순간 암기력</strong>은 이틀 밤을 샌 사람과 동일하게 떨어집니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: References -->
+        <section id="references" class="section fade-in">
+            <div class="section-header">
+                <div class="section-badge" style="background: var(--primary-dark);">Section 06</div>
+                <h2 class="section-title">학술적 근거<br>참조문헌</h2>
+                <p class="section-desc">
+                    본 학습 프로토콜은 뇌과학, 수면생리학, 그리고 인지심리학의 
+                    교차 검증된 연구 결과들을 기반으로 설계되었습니다.
+                </p>
+            </div>
+
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-tag">수면과 기억 공고화 (비렘/렘 주기)</span>
+                    <div class="ref-citation">
+                        Diekelmann, S., & Born, J. (2010). The memory function of sleep. <i>Nature Reviews Neuroscience</i>, 11(2), 114-126.
+                    </div>
+                    <div class="ref-desc">서파 수면(NREM)이 선언적/해부학적 기억을, 렘수면(REM)이 절차적/실습 기억을 대뇌피질로 고착화하는 핵심 기전을 증명한 연구.</div>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-tag">운동과 신경가소성 (BDNF 프라이밍)</span>
+                    <div class="ref-citation">
+                        Cotman, C. W., Berchtold, N. C., & Christie, L. A. (2007). Exercise builds brain health: key roles of growth factor cascades and inflammation. <i>Trends in Neurosciences</i>, 30(9), 464-472.
+                    </div>
+                    <div class="ref-desc">수업 직전의 단기적인 신체 활동이 해마의 BDNF(뇌유래신경영양인자) 발현을 유도하여 학습 흡수력과 시냅스 가소성을 극대화한다는 근거.</div>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-tag">공복 호르몬과 인지 기능 (그렐린)</span>
+                    <div class="ref-citation">
+                        Diano, S., Farr, S. A., Benoit, S. C., et al. (2006). Ghrelin controls hippocampal spine synapse density and memory performance. <i>Nature Neuroscience</i>, 9(3), 381-388.
+                    </div>
+                    <div class="ref-desc">위가 비어있을 때 분비되는 그렐린이 해마의 시냅스 밀도를 조절하여 단기적인 인지 및 기억력 향상에 기여한다는 연구.</div>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-tag">백지 인출 연습 (Active Recall)</span>
+                    <div class="ref-citation">
+                        Roediger III, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. <i>Psychological Science</i>, 17(3), 249-255.
+                    </div>
+                    <div class="ref-desc">단순히 텍스트를 반복해서 읽는 것보다, 아무것도 없는 상태에서 스스로 인출(Testing)하는 과정이 장기 기억 형성에 압도적으로 유리함을 입증.</div>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-tag">빛 조절과 생체 시계 해킹 (멜라토닌)</span>
+                    <div class="ref-citation">
+                        Gooley, J. J., Chamberlain, K., Smith, K. A., et al. (2011). Exposure to room light before bedtime suppresses melatonin onset and shortens melatonin duration in humans. <i>The Journal of Clinical Endocrinology & Metabolism</i>, 96(3), E463-E472.
+                    </div>
+                    <div class="ref-desc">시각을 통한 강한 빛 노출이 수면 호르몬인 멜라토닌 분비를 즉각 억제하여 각성 상태를 유도하는 원리.</div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Final Summary -->
+        <section class="section fade-in">
+            <div class="insight-box">
+                <h3 class="insight-title">🧠 신경계물리치료 마스터 공식</h3>
+                <div class="insight-formula">
+                    낮 각성 해킹 + 밤 수면 설계 = 완벽한 물리치료사
+                </div>
+                <p style="word-break: keep-all; font-weight: 500;">낮에는 BDNF·그렐린·도파민으로 뇌를 열고, 밤에는 비렘수면과 렘수면 5주기를 완전히 채워 
+                해부학 지식과 실습 술기를 동시에 영구 저장합니다. 이것이 신경계물리치료학 전공을 
+                완벽히 마스터하는 유일한 뇌과학적 경로입니다.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scroll To Top Button -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="맨 위로 가기">↑</button>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Once visible, stop observing to keep it visible
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = item.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    // Offset for sticky nav
+                    const navHeight = document.querySelector('.nav-sticky').offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active navigation highlighting based on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navItems = document.querySelectorAll('.nav-item');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const navHeight = document.querySelector('.nav-sticky').offsetHeight;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - navHeight - 100;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+                
+                // 모바일에서 활성화된 탭이 화면에 보이도록 스크롤 이동
+                if(item.classList.contains('active') && window.innerWidth <= 768) {
+                    const navContainer = document.querySelector('.nav-content');
+                    const itemLeft = item.offsetLeft;
+                    const containerWidth = navContainer.clientWidth;
+                    navContainer.scrollLeft = itemLeft - (containerWidth / 2) + (item.clientWidth / 2);
+                }
+            });
+
+            // Scroll to top button visibility (기준점 앞당김)
+            if (window.pageYOffset > 400) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Scroll to top action
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
